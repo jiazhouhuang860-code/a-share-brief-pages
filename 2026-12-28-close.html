@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>A股盘后大盘简报 · 2026-12-28</title>
+<style>
+  :root {
+    --bg: #f3f6fa;
+    --card: #ffffff;
+    --line: #e5ebf2;
+    --text: #0f172a;
+    --muted: #64748b;
+    --up: #dc2626;
+    --down: #16a34a;
+    --teal: #0f766e;
+    --shadow: 0 2px 12px rgba(15, 23, 42, 0.045);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .page { max-width: 1200px; margin: 0 auto; padding: 20px 16px 40px; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
+    background: linear-gradient(135deg, #0f172a 0%, #134e4a 60%, #0f766e 100%);
+    color: #fff; border-radius: 16px; padding: 20px 24px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .topbar h1 { margin: 0 0 6px; font-size: 22px; font-weight: 700; letter-spacing: 0.2px; }
+  .topbar-sub { font-size: 12.5px; color: #cbd5e1; }
+  .topbar-right { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .chip-hero {
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: #fff; text-decoration: none;
+  }
+  a.chip-hero:hover { background: rgba(255,255,255,0.24); }
+  .sent-badge {
+    padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    color: #475569; background: #f1f5f9;
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 11px; margin-bottom: 16px; }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 13px 14px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-size: 19px; font-weight: 700; line-height: 1.25; }
+  .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .up { color: var(--up); }
+  .down { color: var(--down); }
+  .flat { color: #475569; }
+  .brief-card {
+    background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 60%, #eff6ff 100%);
+    border: 1px solid #99f6e4; border-left: 5px solid var(--teal);
+    border-radius: 14px; padding: 15px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .brief-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 9px; }
+  .brief-head h2 { margin: 0; font-size: 16px; color: #115e59; }
+  .brief-hl { font-size: 12.5px; font-weight: 700; color: #0f172a; background: #fff; border: 1px solid #ccfbf1; border-radius: 999px; padding: 3px 11px; }
+  .brief-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 7px 16px; font-size: 13px; }
+  .brief-list li { display: flex; gap: 8px; align-items: baseline; }
+  .brief-lbl { background: var(--teal); color: #fff; font-size: 11px; font-weight: 700; border-radius: 5px; padding: 1px 6px; white-space: nowrap; flex-shrink: 0; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 17px 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .sec-title {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 0 0 13px; padding-bottom: 9px; border-bottom: 1px solid var(--line);
+  }
+  .sec-title h2 { margin: 0; font-size: 16.5px; font-weight: 700; }
+  .sec-note { font-size: 12px; color: var(--muted); }
+  .idx-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 9px; margin-bottom: 14px; }
+  .idx-card { border: 1px solid var(--line); border-radius: 11px; padding: 10px 11px; background: #fbfcfe; }
+  .idx-top { display: flex; justify-content: space-between; font-size: 11.5px; color: #334155; font-weight: 600; }
+  .idx-code { color: #94a3b8; font-weight: 400; font-size: 10.5px; }
+  .idx-price { font-size: 16.5px; font-weight: 700; margin: 4px 0 2px; }
+  .idx-mid { display: flex; align-items: center; gap: 5px; margin-bottom: 4px; flex-wrap: wrap; }
+  .idx-pct { font-size: 11.5px; font-weight: 700; }
+  .tag-sm { font-size: 10px; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+  .up-bg { background: #fee2e2; color: #b91c1c; }
+  .down-bg { background: #dcfce7; color: #15803d; }
+  .spark { width: 100%; height: 34px; display: block; }
+  .idx-foot { font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  .sentiment-strip {
+    display: grid; grid-template-columns: 1.5fr 1fr; gap: 14px; align-items: center;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; margin-bottom: 14px;
+  }
+  .breadth-label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 6px; font-weight: 600; }
+  .breadth-bar { height: 11px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; }
+  .b-up { background: linear-gradient(90deg, #ef4444, #dc2626); }
+  .b-down { background: linear-gradient(90deg, #22c55e, #16a34a); }
+  .lim-pills { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 6px; }
+  .lim-pill { font-size: 11.5px; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 3px 9px; }
+  .pill-zt { font-size: 11.5px; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; border-radius: 6px; padding: 3px 8px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 12px; }
+  .sub-card { border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; background: #fcfdff; margin-top: 12px; }
+  .two-col .sub-card { margin-top: 0; }
+  .sub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 9px; flex-wrap: wrap; }
+  .sub-head h4 { margin: 0; font-size: 13.5px; font-weight: 700; color: #1e293b; }
+  .badge-soft { font-size: 11px; background: #f1f5f9; color: #334155; border-radius: 999px; padding: 3px 9px; }
+  .hbar-list { display: flex; flex-direction: column; gap: 2px; }
+  .hbar-row { display: grid; grid-template-columns: 124px 1fr 68px; align-items: center; gap: 8px; font-size: 12px; }
+  .hbar-label { display: flex; flex-direction: column; line-height: 1.15; overflow: hidden; }
+  .hbar-name { font-weight: 600; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+  .hbar-sub { font-size: 10px; color: #94a3b8; }
+  .hbar-track { height: 9px; background: #eef2f6; border-radius: 999px; overflow: hidden; }
+  .hbar-fill { height: 100%; border-radius: 999px; }
+  .bar-up { background: #ef4444; }
+  .bar-down { background: #16a34a; }
+  .bar-flat { background: #94a3b8; }
+  .hbar-val { text-align: right; font-weight: 700; font-size: 12px; }
+  .flow-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .fkpi { background: #f8fafc; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; }
+  .fkpi span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+  .fkpi strong { font-size: 17.5px; font-weight: 800; }
+  .fkpi small { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+  .flow-strip-extra { margin-top: 6px; font-size: 12px; color: #334155; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  .tbl-tools { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .tbl-filter {
+    padding: 5px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 12px;
+    min-width: 190px; outline: none; background: #fff;
+  }
+  .tbl-filter:focus { border-color: var(--teal); }
+  .tbl-scroll { overflow-x: auto; }
+  .data-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .data-tbl th, .data-tbl td { padding: 8px 9px; border-bottom: 1px solid #eef2f6; text-align: left; white-space: nowrap; }
+  .data-tbl th { color: var(--muted); font-weight: 600; font-size: 11.5px; background: #f8fafc; user-select: none; }
+  .data-tbl th.sortable { cursor: pointer; }
+  .data-tbl th.sortable:hover { color: var(--teal); background: #f0fdfa; }
+  .data-tbl .num { text-align: right; }
+  .cat-pill { font-size: 11px; background: #f0fdfa; color: #0f766e; border: 1px solid #99f6e4; border-radius: 5px; padding: 1px 6px; font-weight: 600; }
+  .chart-svg { width: 100%; height: auto; display: block; }
+  .axis-txt { font-size: 10px; fill: #64748b; }
+  .mini-val { font-size: 9.5px; font-weight: 700; }
+  .mini-val.up { fill: #dc2626; }
+  .mini-val.down { fill: #16a34a; }
+  .chart-legend { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .leg { display: inline-flex; align-items: center; gap: 4px; }
+  .leg i { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
+  .leg-note { margin-left: auto; font-size: 10.5px; color: #94a3b8; }
+  .summary-callout {
+    background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 10px;
+    padding: 10px 13px; font-size: 13px; color: #134e4a; font-weight: 600; margin-bottom: 12px;
+  }
+  .news-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .news-list li { display: flex; gap: 10px; align-items: flex-start; border-bottom: 1px solid #f1f5f9; padding-bottom: 9px; }
+  .news-list li:last-child { border-bottom: none; padding-bottom: 0; }
+  .news-list p { margin: 2px 0 0; font-size: 12.5px; color: #475569; }
+  .news-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; white-space: nowrap; margin-top: 2px; }
+  .tag-macro { background: #dbeafe; color: #1d4ed8; }
+  .tag-sector { background: #fef3c7; color: #92400e; }
+  .tag-risk { background: #fee2e2; color: #b91c1c; }
+  .tag-info { background: #e2e8f0; color: #334155; }
+  .footnote { font-size: 11.5px; color: var(--muted); margin-top: 7px; }
+  .footer { text-align: center; font-size: 11.5px; color: #64748b; margin-top: 18px; line-height: 1.7; }
+  @media (max-width: 1080px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .idx-grid { grid-template-columns: repeat(4, 1fr); }
+    .flow-kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .kpi-grid, .idx-grid { grid-template-columns: 1fr 1fr; }
+    .two-col, .sentiment-strip, .flow-kpi-row, .brief-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div>
+      <h1>A股盘后大盘简报 · 2026-12-28</h1>
+      <div class="topbar-sub">公开大盘与资金面看板 · 生成时间 2026-12-28 23:06:31（Asia/Shanghai）· 数据源：腾讯行情 / 同花顺行业 / 东财涨跌停池 / 新浪 MoneyFlow / 上交所 T-1 份额</div>
+    </div>
+    <div class="topbar-right">
+      <span class="chip-hero">时段：盘后 15:00</span>
+      <a class="chip-hero" href="./archive.html">历史归档 ↗</a>
+      <span class="sent-badge">情绪：震荡分化（41/100）</span>
+    </div>
+  </header>
+
+  <section class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">上证指数</div><div class="kpi-val down">3,553.67</div><div class="kpi-sub down">-0.11% · 成交 5,205亿</div></div>
+    <div class="kpi"><div class="kpi-label">创业板指</div><div class="kpi-val up">2,194.40</div><div class="kpi-sub up">+0.23% · 成交 2,758亿</div></div>
+    <div class="kpi"><div class="kpi-label">两市成交额</div><div class="kpi-val">11,346 <small style="font-size:12px">亿</small></div><div class="kpi-sub">量 -7.4%</div></div>
+    <div class="kpi"><div class="kpi-label">市场情绪</div><div class="kpi-val">41 <small style="font-size:12px">/100</small></div><div class="kpi-sub">震荡分化 · 2030涨 / 3355跌</div></div>
+    <div class="kpi"><div class="kpi-label">同花顺行业主力</div><div class="kpi-val down">-14.8 <small style="font-size:12px">亿</small></div><div class="kpi-sub">43 入 / 47 出</div></div>
+    <div class="kpi"><div class="kpi-label">宽基 ETF 主力</div><div class="kpi-val up">+31.9 <small style="font-size:12px">亿</small></div><div class="kpi-sub">5日 +320.3亿 · 11入/4出</div></div>
+  </section>
+
+  <section class="brief-card">
+    <div class="brief-head">
+      <h2>盘后大盘速览（1 分钟）</h2>
+      <span class="brief-hl">沪指 -0.11% / 创业板 +0.23% · 两市成交 1.13万亿 · 震荡分化（2030涨/3355跌）</span>
+    </div>
+    <ul class="brief-list"><li><span class="brief-lbl">风格结构</span><span>大小盘均衡分化（差值 +0.48%）；科创50 -1.83%；7大指数中 7 个位于 MA20 下方。</span></li><li><span class="brief-lbl">强弱主线</span><span>领涨：港口航运(+1.24%)、军工装备(+1.18%)、电池(+1.14%)；领跌：贵金属(-3.04%)、教育(-2.45%)、影视院线(-2.10%)。</span></li><li><span class="brief-lbl">主力资金</span><span>同花顺 90 行业合计净额 -14.77 亿（43 流入 / 47 流出），涨停 44 / 跌停 46，最高 3 连板。</span></li><li><span class="brief-lbl">宽基 ETF</span><span>15 只核心宽基 ETF 场内主力（今日）合计 +31.91 亿（5日 +320.29 亿），居前：沪深300(+10.2亿)、科创50(+10.1亿)、创业板(+8.5亿)。</span></li></ul>
+  </section>
+
+  <section class="card">
+    <div class="sec-title"><h2>一、大盘指数与市场情绪</h2><span class="sec-note">7 大宽基指数 · 行业广度 · 涨跌停统计</span></div>
+    <div class="idx-grid"><div class="idx-card">  <div class="idx-top"><span class="idx-name">上证指数</span><span class="idx-code">000001</span></div>  <div class="idx-price down">3,553.67</div>  <div class="idx-mid"><span class="idx-pct down">-0.11%</span><span class="tag-sm down-bg">MA20下方</span></div>  <svg viewBox="0 0 128 36" class="spark" aria-hidden="true"><defs><linearGradient id="sg_82220" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="0.22"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.01"/></linearGradient></defs><polygon points="3.0,33.0 3.0,16.6 7.2,16.1 11.4,17.7 15.6,24.3 19.8,23.5 24.0,22.1 28.2,33.0 32.4,32.9 36.7,13.3 40.9,3.0 45.1,6.2 49.3,4.0 53.5,4.6 57.7,11.5 61.9,14.2 66.1,8.3 70.3,9.0 74.5,6.3 78.7,9.9 82.9,9.3 87.1,10.1 91.3,10.9 95.6,11.9 99.8,11.3 104.0,10.6 108.2,13.8 112.4,17.5 116.6,16.8 120.8,20.7 125.0,21.3 125.0,33.0" fill="url(#sg_82220)"/><polyline points="3.0,16.6 7.2,16.1 11.4,17.7 15.6,24.3 19.8,23.5 24.0,22.1 28.2,33.0 32.4,32.9 36.7,13.3 40.9,3.0 45.1,6.2 49.3,4.0 53.5,4.6 57.7,11.5 61.9,14.2 66.1,8.3 70.3,9.0 74.5,6.3 78.7,9.9 82.9,9.3 87.1,10.1 91.3,10.9 95.6,11.9 99.8,11.3 104.0,10.6 108.2,13.8 112.4,17.5 116.6,16.8 120.8,20.7 125.0,21.3" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125.0" cy="21.3" r="2.2" fill="#16a34a"/></svg>  <div class="idx-foot">成交 5,205亿 · 20日 -3.3%</div></div><div class="idx-card">  <div class="idx-top"><span class="idx-name">深证成指</span><span class="idx-code">399001</span></div>  <div class="idx-price down">10,274.88</div>  <div class="idx-mid"><span class="idx-pct down">-0.34%</span><span class="tag-sm down-bg">MA20下方</span></div>  <svg viewBox="0 0 128 36" class="spark" aria-hidden="true"><defs><linearGradient id="sg_23945" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="0.22"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.01"/></linearGradient></defs><polygon points="3.0,33.0 3.0,17.4 7.2,16.9 11.4,19.0 15.6,28.2 19.8,22.6 24.0,23.5 28.2,32.9 32.4,33.0 36.7,12.5 40.9,3.0 45.1,7.3 49.3,5.6 53.5,6.3 57.7,15.7 61.9,18.6 66.1,13.8 70.3,16.6 74.5,13.1 78.7,16.2 82.9,14.4 87.1,13.7 91.3,12.7 95.6,12.5 99.8,15.1 104.0,12.0 108.2,17.9 112.4,23.1 116.6,21.9 120.8,26.7 125.0,27.6 125.0,33.0" fill="url(#sg_23945)"/><polyline points="3.0,17.4 7.2,16.9 11.4,19.0 15.6,28.2 19.8,22.6 24.0,23.5 28.2,32.9 32.4,33.0 36.7,12.5 40.9,3.0 45.1,7.3 49.3,5.6 53.5,6.3 57.7,15.7 61.9,18.6 66.1,13.8 70.3,16.6 74.5,13.1 78.7,16.2 82.9,14.4 87.1,13.7 91.3,12.7 95.6,12.5 99.8,15.1 104.0,12.0 108.2,17.9 112.4,23.1 116.6,21.9 120.8,26.7 125.0,27.6" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125.0" cy="27.6" r="2.2" fill="#16a34a"/></svg>  <div class="idx-foot">成交 6,141亿 · 20日 -7.9%</div></div><div class="idx-card">  <div class="idx-top"><span class="idx-name">创业板指</span><span class="idx-code">399006</span></div>  <div class="idx-price up">2,194.40</div>  <div class="idx-mid"><span class="idx-pct up">+0.23%</span><span class="tag-sm down-bg">MA20下方</span></div>  <svg viewBox="0 0 128 36" class="spark" aria-hidden="true"><defs><linearGradient id="sg_4963" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dc2626" stop-opacity="0.22"/><stop offset="100%" stop-color="#dc2626" stop-opacity="0.01"/></linearGradient></defs><polygon points="3.0,33.0 3.0,23.9 7.2,22.3 11.4,23.8 15.6,30.6 19.8,24.9 24.0,25.0 28.2,33.0 32.4,32.5 36.7,11.2 40.9,3.0 45.1,9.1 49.3,7.8 53.5,9.5 57.7,18.7 61.9,23.2 66.1,20.3 70.3,22.9 74.5,20.0 78.7,21.8 82.9,21.4 87.1,20.8 91.3,18.3 95.6,17.7 99.8,20.0 104.0,17.8 108.2,24.5 112.4,29.3 116.6,28.4 120.8,32.5 125.0,32.1 125.0,33.0" fill="url(#sg_4963)"/><polyline points="3.0,23.9 7.2,22.3 11.4,23.8 15.6,30.6 19.8,24.9 24.0,25.0 28.2,33.0 32.4,32.5 36.7,11.2 40.9,3.0 45.1,9.1 49.3,7.8 53.5,9.5 57.7,18.7 61.9,23.2 66.1,20.3 70.3,22.9 74.5,20.0 78.7,21.8 82.9,21.4 87.1,20.8 91.3,18.3 95.6,17.7 99.8,20.0 104.0,17.8 108.2,24.5 112.4,29.3 116.6,28.4 120.8,32.5 125.0,32.1" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125.0" cy="32.1" r="2.2" fill="#dc2626"/></svg>  <div class="idx-foot">成交 2,758亿 · 20日 -13.7%</div></div><div class="idx-card">  <div class="idx-top"><span class="idx-name">科创50</span><span class="idx-code">000688</span></div>  <div class="idx-price down">1,212.07</div>  <div class="idx-mid"><span class="idx-pct down">-1.83%</span><span class="tag-sm down-bg">MA20下方</span></div>  <svg viewBox="0 0 128 36" class="spark" aria-hidden="true"><defs><linearGradient id="sg_35010" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="0.22"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.01"/></linearGradient></defs><polygon points="3.0,33.0 3.0,26.9 7.2,23.7 11.4,21.0 15.6,25.7 19.8,26.1 24.0,23.5 28.2,31.1 32.4,33.0 36.7,12.0 40.9,3.0 45.1,9.0 49.3,5.9 53.5,7.6 57.7,10.3 61.9,14.1 66.1,9.6 70.3,7.9 74.5,7.1 78.7,11.8 82.9,13.6 87.1,12.3 91.3,12.3 95.6,12.7 99.8,12.3 104.0,14.0 108.2,19.9 112.4,23.9 116.6,21.9 120.8,25.3 125.0,28.0 125.0,33.0" fill="url(#sg_35010)"/><polyline points="3.0,26.9 7.2,23.7 11.4,21.0 15.6,25.7 19.8,26.1 24.0,23.5 28.2,31.1 32.4,33.0 36.7,12.0 40.9,3.0 45.1,9.0 49.3,5.9 53.5,7.6 57.7,10.3 61.9,14.1 66.1,9.6 70.3,7.9 74.5,7.1 78.7,11.8 82.9,13.6 87.1,12.3 91.3,12.3 95.6,12.7 99.8,12.3 104.0,14.0 108.2,19.9 112.4,23.9 116.6,21.9 120.8,25.3 125.0,28.0" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125.0" cy="28.0" r="2.2" fill="#16a34a"/></svg>  <div class="idx-foot">成交 611亿 · 20日 -14.8%</div></div><div class="idx-card">  <div class="idx-top"><span class="idx-name">沪深300</span><span class="idx-code">000300</span></div>  <div class="idx-price down">3,899.96</div>  <div class="idx-mid"><span class="idx-pct down">-0.07%</span><span class="tag-sm down-bg">MA20下方</span></div>  <svg viewBox="0 0 128 36" class="spark" aria-hidden="true"><defs><linearGradient id="sg_75462" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="0.22"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.01"/></linearGradient></defs><polygon points="3.0,33.0 3.0,22.1 7.2,21.1 11.4,21.0 15.6,25.2 19.8,24.7 24.0,23.9 28.2,33.0 32.4,32.7 36.7,10.1 40.9,3.0 45.1,7.4 49.3,8.3 53.5,10.6 57.7,18.1 61.9,19.7 66.1,17.0 70.3,19.4 74.5,16.5 78.7,20.3 82.9,19.1 87.1,20.1 91.3,19.5 95.6,19.9 99.8,20.2 104.0,20.6 108.2,24.9 112.4,28.7 116.6,28.7 120.8,32.4 125.0,32.8 125.0,33.0" fill="url(#sg_75462)"/><polyline points="3.0,22.1 7.2,21.1 11.4,21.0 15.6,25.2 19.8,24.7 24.0,23.9 28.2,33.0 32.4,32.7 36.7,10.1 40.9,3.0 45.1,7.4 49.3,8.3 53.5,10.6 57.7,18.1 61.9,19.7 66.1,17.0 70.3,19.4 74.5,16.5 78.7,20.3 82.9,19.1 87.1,20.1 91.3,19.5 95.6,19.9 99.8,20.2 104.0,20.6 108.2,24.9 112.4,28.7 116.6,28.7 120.8,32.4 125.0,32.8" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125.0" cy="32.8" r="2.2" fill="#16a34a"/></svg>  <div class="idx-foot">成交 3,083亿 · 20日 -5.2%</div></div><div class="idx-card">  <div class="idx-top"><span class="idx-name">中证500</span><span class="idx-code">000905</span></div>  <div class="idx-price down">6,311.96</div>  <div class="idx-mid"><span class="idx-pct down">-0.09%</span><span class="tag-sm down-bg">MA20下方</span></div>  <svg viewBox="0 0 128 36" class="spark" aria-hidden="true"><defs><linearGradient id="sg_70445" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="0.22"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.01"/></linearGradient></defs><polygon points="3.0,33.0 3.0,15.8 7.2,15.8 11.4,17.1 15.6,27.1 19.8,22.1 24.0,22.8 28.2,31.9 32.4,33.0 36.7,14.5 40.9,3.9 45.1,7.0 49.3,3.9 53.5,3.0 57.7,10.4 61.9,12.8 66.1,5.9 70.3,7.1 74.5,4.3 78.7,7.4 82.9,5.9 87.1,4.5 91.3,4.3 95.6,5.4 99.8,7.8 104.0,3.9 108.2,7.5 112.4,11.9 116.6,10.5 120.8,14.3 125.0,14.6 125.0,33.0" fill="url(#sg_70445)"/><polyline points="3.0,15.8 7.2,15.8 11.4,17.1 15.6,27.1 19.8,22.1 24.0,22.8 28.2,31.9 32.4,33.0 36.7,14.5 40.9,3.9 45.1,7.0 49.3,3.9 53.5,3.0 57.7,10.4 61.9,12.8 66.1,5.9 70.3,7.1 74.5,4.3 78.7,7.4 82.9,5.9 87.1,4.5 91.3,4.3 95.6,5.4 99.8,7.8 104.0,3.9 108.2,7.5 112.4,11.9 116.6,10.5 120.8,14.3 125.0,14.6" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125.0" cy="14.6" r="2.2" fill="#16a34a"/></svg>  <div class="idx-foot">成交 2,030亿 · 20日 -4.0%</div></div><div class="idx-card">  <div class="idx-top"><span class="idx-name">中证1000</span><span class="idx-code">000852</span></div>  <div class="idx-price down">5,897.71</div>  <div class="idx-mid"><span class="idx-pct down">-0.55%</span><span class="tag-sm down-bg">MA20下方</span></div>  <svg viewBox="0 0 128 36" class="spark" aria-hidden="true"><defs><linearGradient id="sg_65448" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a" stop-opacity="0.22"/><stop offset="100%" stop-color="#16a34a" stop-opacity="0.01"/></linearGradient></defs><polygon points="3.0,33.0 3.0,11.5 7.2,13.1 11.4,17.4 15.6,28.5 19.8,22.3 24.0,22.8 28.2,32.6 32.4,33.0 36.7,15.7 40.9,4.9 45.1,7.6 49.3,4.3 53.5,3.0 57.7,12.4 61.9,15.8 66.1,8.4 70.3,10.6 74.5,7.9 78.7,9.9 82.9,8.4 87.1,7.6 91.3,7.7 95.6,7.3 99.8,10.1 104.0,5.2 108.2,10.0 112.4,15.3 116.6,12.6 120.8,17.7 125.0,19.0 125.0,33.0" fill="url(#sg_65448)"/><polyline points="3.0,11.5 7.2,13.1 11.4,17.4 15.6,28.5 19.8,22.3 24.0,22.8 28.2,32.6 32.4,33.0 36.7,15.7 40.9,4.9 45.1,7.6 49.3,4.3 53.5,3.0 57.7,12.4 61.9,15.8 66.1,8.4 70.3,10.6 74.5,7.9 78.7,9.9 82.9,8.4 87.1,7.6 91.3,7.7 95.6,7.3 99.8,10.1 104.0,5.2 108.2,10.0 112.4,15.3 116.6,12.6 120.8,17.7 125.0,19.0" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="125.0" cy="19.0" r="2.2" fill="#16a34a"/></svg>  <div class="idx-foot">成交 2,383亿 · 20日 -5.9%</div></div></div>
+    <div class="sentiment-strip">
+      <div>
+        <div class="breadth-label"><span class="up">上涨 2030 家（37.7%）</span><span class="down">下跌 3355 家（62.3%）</span></div>
+        <div class="breadth-bar"><div class="b-up" style="width:37.7%"></div><div class="b-down" style="width:62.3%"></div></div>
+        <div class="lim-pills">
+          <span class="lim-pill">涨停 <b class="up">44</b></span>
+          <span class="lim-pill">跌停 <b class="down">46</b></span>
+          <span class="lim-pill">炸板 <b>16</b></span>
+          <span class="lim-pill">封板率 <b>73.3%</b></span>
+          <span class="lim-pill">最高 <b>3</b> 连板</span>
+        </div>
+        <div class="footnote">统计口径：同花顺 90 个行业板块汇总涨跌家数（共 5385 家）。</div>
+      </div>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:#334155;margin-bottom:6px">连板高度与领涨连板</div>
+        <div class="lim-pills"><span class="pill-zt"><strong>天融信</strong> 3板 · 软件开发</span><span class="pill-zt"><strong>浙江东方</strong> 2板 · 多元金融</span><span class="pill-zt"><strong>华宏科技</strong> 2板 · 环境治理</span><span class="pill-zt"><strong>梅雁吉祥</strong> 2板 · 电力</span><span class="pill-zt"><strong>榕基软件</strong> 2板 · IT服务Ⅱ</span><span class="pill-zt"><strong>安妮股份</strong> 2板 · 造纸</span></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="sub-card"><div class="sub-head"><h4>领涨行业 Top 8（%）</h4></div><div class="hbar-list"><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">港口航运</span><span class="hbar-sub">北部湾港</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:100.0%"></div></div>  <div class="hbar-val up">+1.24%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">军工装备</span><span class="hbar-sub">*ST航图</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:95.2%"></div></div>  <div class="hbar-val up">+1.18%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">电池</span><span class="hbar-sub">ST南都</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:91.9%"></div></div>  <div class="hbar-val up">+1.14%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">元件</span><span class="hbar-sub">中京电子</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:91.9%"></div></div>  <div class="hbar-val up">+1.14%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">风电设备</span><span class="hbar-sub">大金重工</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:88.7%"></div></div>  <div class="hbar-val up">+1.10%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">通信设备</span><span class="hbar-sub">长进光子</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:78.2%"></div></div>  <div class="hbar-val up">+0.97%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">钢铁</span><span class="hbar-sub">华菱钢铁</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:73.4%"></div></div>  <div class="hbar-val up">+0.91%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">种植业与林业</span><span class="hbar-sub">万向德农</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:69.4%"></div></div>  <div class="hbar-val up">+0.86%</div></div></div></div>
+      <div class="sub-card"><div class="sub-head"><h4>领跌行业 Bottom 8（%）</h4></div><div class="hbar-list"><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">贵金属</span><span class="hbar-sub">紫金矿业</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:100.0%"></div></div>  <div class="hbar-val down">-3.04%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">教育</span><span class="hbar-sub">ST东时</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:80.6%"></div></div>  <div class="hbar-val down">-2.45%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">影视院线</span><span class="hbar-sub">文投控股</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:69.1%"></div></div>  <div class="hbar-val down">-2.10%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">房地产</span><span class="hbar-sub">天地源</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:56.6%"></div></div>  <div class="hbar-val down">-1.72%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">游戏</span><span class="hbar-sub">迅游科技</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:54.9%"></div></div>  <div class="hbar-val down">-1.67%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">汽车零部件</span><span class="hbar-sub">众捷股份</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:54.6%"></div></div>  <div class="hbar-val down">-1.66%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">医药商业</span><span class="hbar-sub">九州通</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:51.0%"></div></div>  <div class="hbar-val down">-1.55%</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">汽车整车</span><span class="hbar-sub">江铃汽车</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:48.4%"></div></div>  <div class="hbar-val down">-1.47%</div></div></div></div>
+    </div>
+    <div class="two-col">
+      <div class="sub-card"><div class="sub-head"><h4>行业主力净流入 Top 6（亿元）</h4></div><div class="hbar-list"><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">元件</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:100.0%"></div></div>  <div class="hbar-val up">+16.56亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">军工装备</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:82.5%"></div></div>  <div class="hbar-val up">+13.66亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">通信设备</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:77.4%"></div></div>  <div class="hbar-val up">+12.81亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">IT服务</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:59.1%"></div></div>  <div class="hbar-val up">+9.79亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">港口航运</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:54.8%"></div></div>  <div class="hbar-val up">+9.07亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">电力</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:45.5%"></div></div>  <div class="hbar-val up">+7.54亿</div></div></div></div>
+      <div class="sub-card"><div class="sub-head"><h4>行业主力净流出 Top 6（亿元）</h4></div><div class="hbar-list"><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">汽车零部件</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:100.0%"></div></div>  <div class="hbar-val down">-22.09亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">软件开发</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:80.5%"></div></div>  <div class="hbar-val down">-17.78亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">消费电子</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:67.3%"></div></div>  <div class="hbar-val down">-14.87亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">贵金属</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:63.2%"></div></div>  <div class="hbar-val down">-13.96亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">通用设备</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:61.3%"></div></div>  <div class="hbar-val down">-13.55亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">文化传媒</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:40.9%"></div></div>  <div class="hbar-val down">-9.04亿</div></div></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="sec-title"><h2>二、主力资金跟踪与宽基 ETF 资金流向</h2><span class="sec-note">同花顺行业 + 新浪 MoneyFlow + 上交所 T-1 官方份额</span></div>
+    <div class="flow-kpi-row">
+      <div class="fkpi"><span>全市场行业净流入（同花顺 90 行业）</span><strong class="down">-14.77 亿</strong><small>43 个净流入 / 47 个净流出</small></div>
+      <div class="fkpi"><span>15 只核心宽基 ETF 场内主力净额（12-28）</span><strong class="up">+31.91 亿</strong><small>其中超大单 +27.44 亿 · 11入/4出</small></div>
+      <div class="fkpi"><span>15 只核心宽基 ETF 近 5 日累计</span><strong class="up">+320.29 亿</strong><small>连续跟踪主力托底/撤离节奏</small></div>
+      <div class="fkpi"><span>上交所宽基份额净申赎估算（T-1）</span><strong class="up">+53.35 亿</strong><small>口径：2026-12-28 vs 2026-12-25</small></div>
+    </div>
+    
+
+    <div class="sub-card">
+      <div class="sub-head"><h4>宽基 ETF 按指数类别主力净流入（今日 vs 近 5 日）</h4><span class="badge-soft">反映机构与托底资金方向偏好</span></div>
+      <svg viewBox="0 0 880 240" class="chart-svg"><line x1="58" y1="184.7" x2="860" y2="184.7" stroke="#94a3b8" stroke-width="1"/><line x1="58" y1="26.0" x2="860" y2="26.0" stroke="#eef2f6" stroke-width="1"/><text x="50" y="29.0" text-anchor="end" class="axis-txt">+213亿</text><line x1="58" y1="192.0" x2="860" y2="192.0" stroke="#eef2f6" stroke-width="1"/><text x="50" y="195.0" text-anchor="end" class="axis-txt">-10亿</text><text x="50" y="187.7" text-anchor="end" class="axis-txt">0</text><rect x="78.1" y="177.1" width="28.0" height="7.6" rx="2" fill="#dc2626"><title>沪深300 今日主力: +10.23亿</title></rect><text x="92.1" y="173.1" text-anchor="middle" class="mini-val up">+10.2</text><rect x="110.1" y="46.7" width="28.0" height="138.0" rx="2" fill="#fca5a5" stroke="#b91c1c" stroke-width="0.8"><title>沪深300 近5日主力: +184.97亿</title></rect><text x="124.1" y="42.7" text-anchor="middle" class="mini-val" fill="#b91c1c">+185.0</text><text x="108.1" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">沪深300</text><text x="108.1" y="232" text-anchor="middle" class="axis-txt">4只</text><rect x="178.4" y="177.1" width="28.0" height="7.6" rx="2" fill="#dc2626"><title>科创50 今日主力: +10.14亿</title></rect><text x="192.4" y="173.1" text-anchor="middle" class="mini-val up">+10.1</text><rect x="210.4" y="125.1" width="28.0" height="59.7" rx="2" fill="#fca5a5" stroke="#b91c1c" stroke-width="0.8"><title>科创50 近5日主力: +79.96亿</title></rect><text x="224.4" y="121.1" text-anchor="middle" class="mini-val" fill="#b91c1c">+80.0</text><text x="208.4" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">科创50</text><text x="208.4" y="232" text-anchor="middle" class="axis-txt">2只</text><rect x="278.6" y="178.4" width="28.0" height="6.4" rx="2" fill="#dc2626"><title>创业板 今日主力: +8.53亿</title></rect><text x="292.6" y="174.4" text-anchor="middle" class="mini-val up">+8.5</text><rect x="310.6" y="151.3" width="28.0" height="33.5" rx="2" fill="#fca5a5" stroke="#b91c1c" stroke-width="0.8"><title>创业板 近5日主力: +44.85亿</title></rect><text x="324.6" y="147.3" text-anchor="middle" class="mini-val" fill="#b91c1c">+44.9</text><text x="308.6" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">创业板</text><text x="308.6" y="232" text-anchor="middle" class="axis-txt">1只</text><rect x="378.9" y="183.4" width="28.0" height="1.5" rx="2" fill="#dc2626"><title>中证A500 今日主力: +1.79亿</title></rect><text x="392.9" y="179.4" text-anchor="middle" class="mini-val up">+1.8</text><rect x="410.9" y="184.7" width="28.0" height="3.5" rx="2" fill="#86efac" stroke="#15803d" stroke-width="0.8"><title>中证A500 近5日主力: -4.65亿</title></rect><text x="424.9" y="199.2" text-anchor="middle" class="mini-val" fill="#15803d">-4.7</text><text x="408.9" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">中证A500</text><text x="408.9" y="232" text-anchor="middle" class="axis-txt">3只</text><rect x="479.1" y="183.6" width="28.0" height="1.5" rx="2" fill="#dc2626"><title>中证500 今日主力: +1.46亿</title></rect><text x="493.1" y="179.6" text-anchor="middle" class="mini-val up">+1.5</text><rect x="511.1" y="184.7" width="28.0" height="6.3" rx="2" fill="#86efac" stroke="#15803d" stroke-width="0.8"><title>中证500 近5日主力: -8.49亿</title></rect><text x="525.1" y="202.0" text-anchor="middle" class="mini-val" fill="#15803d">-8.5</text><text x="509.1" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">中证500</text><text x="509.1" y="232" text-anchor="middle" class="axis-txt">1只</text><rect x="579.4" y="184.5" width="28.0" height="1.5" rx="2" fill="#dc2626"><title>上证50 今日主力: +0.34亿</title></rect><text x="593.4" y="180.5" text-anchor="middle" class="mini-val up">+0.3</text><rect x="611.4" y="168.4" width="28.0" height="16.4" rx="2" fill="#fca5a5" stroke="#b91c1c" stroke-width="0.8"><title>上证50 近5日主力: +21.92亿</title></rect><text x="625.4" y="164.4" text-anchor="middle" class="mini-val" fill="#b91c1c">+21.9</text><text x="609.4" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">上证50</text><text x="609.4" y="232" text-anchor="middle" class="axis-txt">1只</text><rect x="679.6" y="184.6" width="28.0" height="1.5" rx="2" fill="#dc2626"><title>中证1000 今日主力: +0.16亿</title></rect><text x="693.6" y="180.6" text-anchor="middle" class="mini-val up">+0.2</text><rect x="711.6" y="182.9" width="28.0" height="1.8" rx="2" fill="#fca5a5" stroke="#b91c1c" stroke-width="0.8"><title>中证1000 近5日主力: +2.37亿</title></rect><text x="725.6" y="178.9" text-anchor="middle" class="mini-val" fill="#b91c1c">+2.4</text><text x="709.6" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">中证1000</text><text x="709.6" y="232" text-anchor="middle" class="axis-txt">2只</text><rect x="779.9" y="184.7" width="28.0" height="1.5" rx="2" fill="#16a34a"><title>中证2000 今日主力: -0.74亿</title></rect><text x="793.9" y="196.3" text-anchor="middle" class="mini-val down">-0.7</text><rect x="811.9" y="184.7" width="28.0" height="1.5" rx="2" fill="#86efac" stroke="#15803d" stroke-width="0.8"><title>中证2000 近5日主力: -0.64亿</title></rect><text x="825.9" y="196.2" text-anchor="middle" class="mini-val" fill="#15803d">-0.6</text><text x="809.9" y="218" text-anchor="middle" style="font-size:11.5px;fill:#334155;font-weight:600">中证2000</text><text x="809.9" y="232" text-anchor="middle" class="axis-txt">1只</text></svg><div class="chart-legend"><span class="leg"><i style="background:#dc2626;height:9px;width:9px"></i>今日净流入</span><span class="leg"><i style="background:#16a34a;height:9px;width:9px"></i>今日净流出</span><span class="leg"><i style="background:#fca5a5;border:1px solid #b91c1c;height:9px;width:9px"></i>近5日净流入</span><span class="leg"><i style="background:#86efac;border:1px solid #15803d;height:9px;width:9px"></i>近5日净流出</span><span class="leg-note">单位：亿元（新浪 MoneyFlow 超大单+大单净额口径）</span></div>
+    </div>
+
+    <div class="sub-card">
+      <div class="tbl-tools">
+        <div class="sub-head" style="margin:0"><h4>15 只核心宽基 ETF 主力资金与份额明细</h4><span class="badge-soft">点击表头可排序</span></div>
+        <input type="search" id="etfFilter" class="tbl-filter" placeholder="筛选名称 / 代码 / 类别…" oninput="filterEtfTable(this.value)" />
+      </div>
+      <div class="tbl-scroll">
+        <table class="data-tbl" id="etfTable">
+          <thead>
+            <tr>
+              <th class="sortable" data-type="str" onclick="sortEtf(0, this)">ETF 名称 / 代码 ↕</th>
+              <th class="sortable" data-type="str" onclick="sortEtf(1, this)">类别 ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(2, this)">现价 ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(3, this)">涨跌 ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(4, this)">成交额(亿) ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(5, this)">规模(亿) ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(6, this)">今日主力(亿) ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(7, this)">超大单(亿) ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(8, this)">5日主力(亿) ↕</th>
+              <th class="num sortable" data-type="num" onclick="sortEtf(9, this)">T-1份额变动 ↕</th>
+            </tr>
+          </thead>
+          <tbody><tr data-search="创业板ETF易方达 159915 创业板"><td data-val="159915"><strong>创业板ETF易方达</strong> <span class="idx-code">159915</span></td><td data-val="创业板"><span class="cat-pill">创业板</span></td><td class="num" data-val="2.214">2.214</td><td class="num up" data-val="0.36">+0.36%</td><td class="num" data-val="121.946">121.9</td><td class="num" data-val="1442.56">1,443</td><td class="num up" data-val="8.53"><b>+8.53</b></td><td class="num up" data-val="8.13">+8.13</td><td class="num up" data-val="44.85">+44.85</td><td class="num" data-val="0.0">—</td></tr><tr data-search="科创50ETF广发 588060 科创50"><td data-val="588060"><strong>科创50ETF广发</strong> <span class="idx-code">588060</span></td><td data-val="科创50"><span class="cat-pill">科创50</span></td><td class="num" data-val="0.767">0.767</td><td class="num down" data-val="-2.17">-2.17%</td><td class="num" data-val="23.09">23.1</td><td class="num" data-val="177.09">177</td><td class="num up" data-val="7.61"><b>+7.61</b></td><td class="num up" data-val="7.29">+7.29</td><td class="num up" data-val="47.8">+47.80</td><td class="num" data-val="11.62"><span class="up">+148,200万份</span> <span class="idx-code">(+11.62亿)</span></td></tr><tr data-search="沪深300ETF易方达 510310 沪深300"><td data-val="510310"><strong>沪深300ETF易方达</strong> <span class="idx-code">510310</span></td><td data-val="沪深300"><span class="cat-pill">沪深300</span></td><td class="num" data-val="3.861">3.861</td><td class="num down" data-val="-0.21">-0.21%</td><td class="num" data-val="22.832">22.8</td><td class="num" data-val="1461.26">1,461</td><td class="num up" data-val="7.6"><b>+7.60</b></td><td class="num up" data-val="7.53">+7.53</td><td class="num up" data-val="98.21">+98.21</td><td class="num" data-val="14.73"><span class="up">+38,070万份</span> <span class="idx-code">(+14.73亿)</span></td></tr><tr data-search="沪深300ETF华泰柏瑞 510300 沪深300"><td data-val="510300"><strong>沪深300ETF华泰柏瑞</strong> <span class="idx-code">510300</span></td><td data-val="沪深300"><span class="cat-pill">沪深300</span></td><td class="num" data-val="3.971">3.971</td><td class="num down" data-val="-0.18">-0.18%</td><td class="num" data-val="28.499">28.5</td><td class="num" data-val="2715.61">2,716</td><td class="num up" data-val="3.49"><b>+3.49</b></td><td class="num up" data-val="3.03">+3.03</td><td class="num up" data-val="41.88">+41.88</td><td class="num" data-val="9.52"><span class="up">+23,940万份</span> <span class="idx-code">(+9.52亿)</span></td></tr><tr data-search="科创50ETF华夏 588000 科创50"><td data-val="588000"><strong>科创50ETF华夏</strong> <span class="idx-code">588000</span></td><td data-val="科创50"><span class="cat-pill">科创50</span></td><td class="num" data-val="1.282">1.282</td><td class="num down" data-val="-2.06">-2.06%</td><td class="num" data-val="61.654">61.7</td><td class="num" data-val="1382.06">1,382</td><td class="num up" data-val="2.53"><b>+2.53</b></td><td class="num up" data-val="0.08">+0.08</td><td class="num up" data-val="32.16">+32.16</td><td class="num" data-val="10.84"><span class="up">+82,800万份</span> <span class="idx-code">(+10.84亿)</span></td></tr><tr data-search="中证A500ETF国泰 159338 中证A500"><td data-val="159338"><strong>中证A500ETF国泰</strong> <span class="idx-code">159338</span></td><td data-val="中证A500"><span class="cat-pill">中证A500</span></td><td class="num" data-val="1.004">1.004</td><td class="num down" data-val="-0.3">-0.30%</td><td class="num" data-val="54.04">54.0</td><td class="num" data-val="253.99">254</td><td class="num up" data-val="1.67"><b>+1.67</b></td><td class="num up" data-val="1.37">+1.37</td><td class="num down" data-val="-2.24">-2.24</td><td class="num" data-val="0.0">—</td></tr><tr data-search="中证500ETF南方 510500 中证500"><td data-val="510500"><strong>中证500ETF南方</strong> <span class="idx-code">510500</span></td><td data-val="中证500"><span class="cat-pill">中证500</span></td><td class="num" data-val="6.355">6.355</td><td class="num down" data-val="-0.16">-0.16%</td><td class="num" data-val="12.84">12.8</td><td class="num" data-val="911.72">912</td><td class="num up" data-val="1.46"><b>+1.46</b></td><td class="num up" data-val="1.2">+1.20</td><td class="num down" data-val="-8.49">-8.49</td><td class="num" data-val="1.5"><span class="up">+2,360万份</span> <span class="idx-code">(+1.50亿)</span></td></tr><tr data-search="中证1000ETF南方 512100 中证1000"><td data-val="512100"><strong>中证1000ETF南方</strong> <span class="idx-code">512100</span></td><td data-val="中证1000"><span class="cat-pill">中证1000</span></td><td class="num" data-val="2.403">2.403</td><td class="num down" data-val="-0.78">-0.78%</td><td class="num" data-val="17.465">17.5</td><td class="num" data-val="748.95">749</td><td class="num up" data-val="0.92"><b>+0.92</b></td><td class="num up" data-val="0.76">+0.76</td><td class="num down" data-val="-5.98">-5.98</td><td class="num" data-val="1.55"><span class="up">+6,400万份</span> <span class="idx-code">(+1.55亿)</span></td></tr><tr data-search="上证50ETF华夏 510050 上证50"><td data-val="510050"><strong>上证50ETF华夏</strong> <span class="idx-code">510050</span></td><td data-val="上证50"><span class="cat-pill">上证50</span></td><td class="num" data-val="2.817">2.817</td><td class="num down" data-val="-0.32">-0.32%</td><td class="num" data-val="13.197">13.2</td><td class="num" data-val="760.0">760</td><td class="num up" data-val="0.34"><b>+0.34</b></td><td class="num up" data-val="0.01">+0.01</td><td class="num up" data-val="21.92">+21.92</td><td class="num" data-val="5.75"><span class="up">+20,340万份</span> <span class="idx-code">(+5.75亿)</span></td></tr><tr data-search="A500ETF华夏 512050 中证A500"><td data-val="512050"><strong>A500ETF华夏</strong> <span class="idx-code">512050</span></td><td data-val="中证A500"><span class="cat-pill">中证A500</span></td><td class="num" data-val="1.001">1.001</td><td class="num down" data-val="-0.2">-0.20%</td><td class="num" data-val="9.648">9.6</td><td class="num" data-val="166.96">167</td><td class="num up" data-val="0.13"><b>+0.13</b></td><td class="num up" data-val="0.27">+0.27</td><td class="num down" data-val="-2.11">-2.11</td><td class="num" data-val="0.3"><span class="up">+3,000万份</span> <span class="idx-code">(+0.30亿)</span></td></tr><tr data-search="沪深300ETF嘉实 159919 沪深300"><td data-val="159919"><strong>沪深300ETF嘉实</strong> <span class="idx-code">159919</span></td><td data-val="沪深300"><span class="cat-pill">沪深300</span></td><td class="num" data-val="4.096">4.096</td><td class="num down" data-val="-0.27">-0.27%</td><td class="num" data-val="7.3">7.3</td><td class="num" data-val="870.44">870</td><td class="num up" data-val="0.1"><b>+0.10</b></td><td class="num up" data-val="0.23">+0.23</td><td class="num up" data-val="1.33">+1.33</td><td class="num" data-val="0.0">—</td></tr><tr data-search="中证A500ETF泰康 560510 中证A500"><td data-val="560510"><strong>中证A500ETF泰康</strong> <span class="idx-code">560510</span></td><td data-val="中证A500"><span class="cat-pill">中证A500</span></td><td class="num" data-val="0.971">0.971</td><td class="num down" data-val="-0.41">-0.41%</td><td class="num" data-val="0.158">0.2</td><td class="num" data-val="25.1">25</td><td class="num down" data-val="-0.01"><b>-0.01</b></td><td class="num up" data-val="0.01">+0.01</td><td class="num down" data-val="-0.3">-0.30</td><td class="num" data-val="0.0"><span class="flat">+0万份</span> <span class="idx-code">(+0.00亿)</span></td></tr><tr data-search="中证2000ETF华泰柏瑞 563300 中证2000"><td data-val="563300"><strong>中证2000ETF华泰柏瑞</strong> <span class="idx-code">563300</span></td><td data-val="中证2000"><span class="cat-pill">中证2000</span></td><td class="num" data-val="1.132">1.132</td><td class="num down" data-val="-0.53">-0.53%</td><td class="num" data-val="4.916">4.9</td><td class="num" data-val="58.0">58</td><td class="num down" data-val="-0.74"><b>-0.74</b></td><td class="num down" data-val="-0.78">-0.78</td><td class="num down" data-val="-0.64">-0.64</td><td class="num" data-val="-1.45"><span class="down">-12,750万份</span> <span class="idx-code">(-1.45亿)</span></td></tr><tr data-search="中证1000ETF华夏 159845 中证1000"><td data-val="159845"><strong>中证1000ETF华夏</strong> <span class="idx-code">159845</span></td><td data-val="中证1000"><span class="cat-pill">中证1000</span></td><td class="num" data-val="2.47">2.470</td><td class="num down" data-val="-0.6">-0.60%</td><td class="num" data-val="18.391">18.4</td><td class="num" data-val="101.97">102</td><td class="num down" data-val="-0.76"><b>-0.76</b></td><td class="num down" data-val="-0.82">-0.82</td><td class="num up" data-val="8.35">+8.35</td><td class="num" data-val="0.0">—</td></tr><tr data-search="沪深300ETF华夏 510330 沪深300"><td data-val="510330"><strong>沪深300ETF华夏</strong> <span class="idx-code">510330</span></td><td data-val="沪深300"><span class="cat-pill">沪深300</span></td><td class="num" data-val="4.143">4.143</td><td class="num down" data-val="-0.19">-0.19%</td><td class="num" data-val="5.215">5.2</td><td class="num" data-val="1043.97">1,044</td><td class="num down" data-val="-0.96"><b>-0.96</b></td><td class="num down" data-val="-0.87">-0.87</td><td class="num up" data-val="43.55">+43.55</td><td class="num" data-val="-1.01"><span class="down">-2,430万份</span> <span class="idx-code">(-1.01亿)</span></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="sub-card"><div class="sub-head"><h4>概念板块主力净流入 Top 8（亿元）</h4></div><div class="hbar-list"><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">融资融券</span><span class="hbar-sub">ST龙元</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:100.0%"></div></div>  <div class="hbar-val up">+43.93亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">风电</span><span class="hbar-sub">大金重工</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:80.3%"></div></div>  <div class="hbar-val up">+35.26亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">核电核能</span><span class="hbar-sub">天融信</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:67.5%"></div></div>  <div class="hbar-val up">+29.67亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">锂电池</span><span class="hbar-sub">ST南都</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:62.5%"></div></div>  <div class="hbar-val up">+27.46亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">机器人概念</span><span class="hbar-sub">秦川机床</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:58.0%"></div></div>  <div class="hbar-val up">+25.50亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">智能机器</span><span class="hbar-sub">*ST赛为</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:55.9%"></div></div>  <div class="hbar-val up">+24.57亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">专精特新</span><span class="hbar-sub">远信工业</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:50.1%"></div></div>  <div class="hbar-val up">+21.99亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">光伏</span><span class="hbar-sub">乐凯胶片</span></div>  <div class="hbar-track"><div class="hbar-fill bar-up" style="width:49.8%"></div></div>  <div class="hbar-val up">+21.88亿</div></div></div></div>
+      <div class="sub-card"><div class="sub-head"><h4>概念板块主力净流出 Top 8（亿元）</h4></div><div class="hbar-list"><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">电子支付</span><span class="hbar-sub">兆日科技</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:100.0%"></div></div>  <div class="hbar-val down">-16.49亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">黄河三角</span><span class="hbar-sub">ST雪发</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:94.8%"></div></div>  <div class="hbar-val down">-15.64亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">物联网</span><span class="hbar-sub">榕基软件</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:71.9%"></div></div>  <div class="hbar-val down">-11.85亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">业绩预升</span><span class="hbar-sub">ST晨鸣</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:60.0%"></div></div>  <div class="hbar-val down">-9.90亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">汽车电子</span><span class="hbar-sub">中安科</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:59.2%"></div></div>  <div class="hbar-val down">-9.77亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">黄金概念</span><span class="hbar-sub">ST能特</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:53.1%"></div></div>  <div class="hbar-val down">-8.75亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">国产软件</span><span class="hbar-sub">榕基软件</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:50.3%"></div></div>  <div class="hbar-val down">-8.30亿</div></div><div class="hbar-row" style="height:30px">  <div class="hbar-label"><span class="hbar-name">恒大概念</span><span class="hbar-sub">*ST瑞和</span></div>  <div class="hbar-track"><div class="hbar-fill bar-down" style="width:40.4%"></div></div>  <div class="hbar-val down">-6.66亿</div></div></div></div>
+    </div>
+
+    <div class="two-col" style="margin-top:14px">
+      <div class="sub-card">
+        <div class="sub-head"><h4>纯 A 股超大单主力净流入 Top 10（亿元）</h4></div>
+        <div class="tbl-scroll"><table class="data-tbl"><thead><tr><th>股票</th><th class="num">涨跌</th><th class="num">超大单(亿)</th><th class="num">总净额(亿)</th><th class="num">成交(亿)</th></tr></thead><tbody><tr><td><strong>秦川机床</strong> <span class="idx-code">000837</span></td><td class="num up">+10.01%</td><td class="num up"><b>+16.53</b></td><td class="num up">+18.96</td><td class="num">27.8</td></tr><tr><td><strong>天融信</strong> <span class="idx-code">002212</span></td><td class="num up">+10.04%</td><td class="num up"><b>+13.28</b></td><td class="num up">+14.82</td><td class="num">24.0</td></tr><tr><td><strong>神州信息</strong> <span class="idx-code">000555</span></td><td class="num up">+10.04%</td><td class="num up"><b>+10.38</b></td><td class="num up">+11.74</td><td class="num">30.4</td></tr><tr><td><strong>永鼎股份</strong> <span class="idx-code">600105</span></td><td class="num up">+10.01%</td><td class="num up"><b>+9.84</b></td><td class="num up">+12.56</td><td class="num">25.2</td></tr><tr><td><strong>龙蟠科技</strong> <span class="idx-code">603906</span></td><td class="num up">+6.91%</td><td class="num up"><b>+8.61</b></td><td class="num up">+9.89</td><td class="num">23.6</td></tr><tr><td><strong>国光电器</strong> <span class="idx-code">002045</span></td><td class="num up">+10.03%</td><td class="num up"><b>+7.26</b></td><td class="num up">+8.72</td><td class="num">20.9</td></tr><tr><td><strong>长飞光纤</strong> <span class="idx-code">601869</span></td><td class="num up">+7.58%</td><td class="num up"><b>+5.03</b></td><td class="num up">+5.76</td><td class="num">24.1</td></tr><tr><td><strong>新锐股份</strong> <span class="idx-code">688257</span></td><td class="num up">+15.51%</td><td class="num up"><b>+4.36</b></td><td class="num up">+5.31</td><td class="num">16.3</td></tr><tr><td><strong>盛和资源</strong> <span class="idx-code">600392</span></td><td class="num up">+4.35%</td><td class="num up"><b>+4.04</b></td><td class="num up">+5.54</td><td class="num">32.5</td></tr><tr><td><strong>源杰科技</strong> <span class="idx-code">688498</span></td><td class="num up">+3.30%</td><td class="num up"><b>+3.91</b></td><td class="num up">+4.01</td><td class="num">41.0</td></tr></tbody></table></div>
+      </div>
+      <div class="sub-card">
+        <div class="sub-head"><h4>纯 A 股超大单主力净流出 Top 10（亿元）</h4></div>
+        <div class="tbl-scroll"><table class="data-tbl"><thead><tr><th>股票</th><th class="num">涨跌</th><th class="num">超大单(亿)</th><th class="num">总净额(亿)</th><th class="num">成交(亿)</th></tr></thead><tbody><tr><td><strong>九阳股份</strong> <span class="idx-code">002242</span></td><td class="num down">-10.00%</td><td class="num down"><b>-8.43</b></td><td class="num down">-11.01</td><td class="num">22.3</td></tr><tr><td><strong>太极股份</strong> <span class="idx-code">002368</span></td><td class="num down">-3.56%</td><td class="num down"><b>-8.26</b></td><td class="num down">-9.50</td><td class="num">22.0</td></tr><tr><td><strong>恒宝股份</strong> <span class="idx-code">002104</span></td><td class="num down">-7.30%</td><td class="num down"><b>-5.03</b></td><td class="num down">-4.59</td><td class="num">26.2</td></tr><tr><td><strong>二六三</strong> <span class="idx-code">002467</span></td><td class="num down">-10.03%</td><td class="num down"><b>-4.85</b></td><td class="num down">-6.50</td><td class="num">21.5</td></tr><tr><td><strong>紫金矿业</strong> <span class="idx-code">601899</span></td><td class="num down">-1.61%</td><td class="num down"><b>-4.15</b></td><td class="num down">-4.15</td><td class="num">34.3</td></tr><tr><td><strong>荣联科技</strong> <span class="idx-code">002642</span></td><td class="num down">-9.98%</td><td class="num down"><b>-3.62</b></td><td class="num down">-5.27</td><td class="num">9.0</td></tr><tr><td><strong>嘉美包装</strong> <span class="idx-code">002969</span></td><td class="num down">-9.96%</td><td class="num down"><b>-3.34</b></td><td class="num down">-4.59</td><td class="num">7.5</td></tr><tr><td><strong>蓝思科技</strong> <span class="idx-code">300433</span></td><td class="num down">-5.46%</td><td class="num down"><b>-3.31</b></td><td class="num down">-3.04</td><td class="num">18.6</td></tr><tr><td><strong>宇信科技</strong> <span class="idx-code">300674</span></td><td class="num down">-5.77%</td><td class="num down"><b>-3.06</b></td><td class="num down">-3.71</td><td class="num">27.0</td></tr><tr><td><strong>三花智控</strong> <span class="idx-code">002050</span></td><td class="num down">-3.25%</td><td class="num down"><b>-2.84</b></td><td class="num down">-2.60</td><td class="num">18.9</td></tr></tbody></table></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">  <div class="sec-title"><h2>三、盘面定性与公开资讯摘要</h2><span class="sec-note">仅收录公开市场信息</span></div>  <div class="summary-callout">缩量磨底与局部修复日：两市缩量至 1.13 万亿、行业净流出收敛至 -14.77 亿；宽基 ETF 连续吸金 +31.91 亿（上交所 T-1 份额暴增 +159.06 亿实证），通信设备与光模块龙头率先回暖</div>  <ul class="news-list"><li><span class="news-tag tag-macro">资金</span><div><strong>宽基 ETF 持续托底：今日主力净流入 +31.91 亿，上交所 T-1 官方份额暴增 +159.06 亿</strong><p>12 月 28 日 15 只核心宽基 ETF 场内主力净流入 +31.91 亿（超大单 +27.44 亿，11 入 / 4 出），近 5 日累计达 +320.29 亿，主要流向沪深300(+10.23亿)、科创50(+10.14亿)与创业板(+8.53亿)。同时上交所 T-1（12-25 vs 12-24）官方份额实证上周五扫货已落地净申购：588060 份额暴增 +102.00 亿份（+79.97亿）、510330 增 +18.28 亿份（+75.88亿）、510300 增 +3.44 亿份（+13.68亿）。</p></div></li><li><span class="news-tag tag-macro">盘面</span><div><strong>两市缩量至 1.13 万亿磨底，情绪由冰点（3.1）修复至震荡分化（41.4）</strong><p>今日沪指微跌 -0.11%、深成指跌 -0.34%、创业板指翻红 +0.23%、科创50 跌 -1.83%，两市成交 11,346.11 亿元（较上周五缩量 -918.86 亿 / -7.40%）。上涨家数回升至 2,030 家（占比 37.7%），封板率升至 73.3%（44 涨停 / 46 跌停）；同花顺 90 行业净流出自 -843.17 亿大幅收敛至 -14.77 亿（43 入 / 47 出），元件(+16.56亿)、军工装备(+13.66亿)、通信设备(+12.81亿)居流入前列，贵金属(-3.04%)与房地产(-1.72%，6 股跌停)领跌。</p></div></li><li><span class="news-tag tag-sector">催化</span><div><strong>光模块龙头密集辟谣“砍单”传闻，光纤/CPO 与光芯片率先领涨修复</strong><p>针对 12 月市场流传的海外云厂商 2027 年砍单传闻，中际旭创等龙头通过投资者交流强力辟谣，重申主要客户 2027 年订单稳固、瓶颈仍在高端光芯片及上游物料供给；且中际旭创与新易盛近期双双参与上游光通信元器件供应商鑫巨宏（920316.BJ）战略配售锁定产能。受高景气预期与 CPO/硅光路线催化，今日通信设备(+0.97%)与光纤板块走强，永鼎股份涨停、长飞光纤涨 +7.58%、源杰科技获超大单净流入 +3.91 亿收涨 +3.30%。</p></div></li></ul></section>
+
+  <footer class="footer">
+    公开大盘数据汇总看板，仅基于公开行情与资金流数据自动生成（不含任何个人账户与投资组合信息），仅供参考，不构成任何投资建议。<br/>
+    <a href="./archive.html" style="color:#0f766e;text-decoration:none;font-weight:600">查看历史归档报告 →</a>
+  </footer>
+</div>
+
+<script>
+function filterEtfTable(q) {
+  var term = (q || '').trim().toLowerCase();
+  var rows = document.querySelectorAll('#etfTable tbody tr');
+  rows.forEach(function(tr) {
+    var hay = (tr.getAttribute('data-search') || '').toLowerCase();
+    tr.style.display = (!term || hay.indexOf(term) !== -1) ? '' : 'none';
+  });
+}
+var etfSortState = { col: -1, asc: false };
+function sortEtf(col, th) {
+  var tbody = document.querySelector('#etfTable tbody');
+  var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+  var type = th.getAttribute('data-type') || 'num';
+  var asc = (etfSortState.col === col) ? !etfSortState.asc : false;
+  etfSortState = { col: col, asc: asc };
+  rows.sort(function(a, b) {
+    var av = a.children[col].getAttribute('data-val') || '';
+    var bv = b.children[col].getAttribute('data-val') || '';
+    if (type === 'num') {
+      return asc ? (parseFloat(av) - parseFloat(bv)) : (parseFloat(bv) - parseFloat(av));
+    }
+    return asc ? av.localeCompare(bv, 'zh-CN') : bv.localeCompare(av, 'zh-CN');
+  });
+  rows.forEach(function(r) { tbody.appendChild(r); });
+}
+</script>
+</body>
+</html>
