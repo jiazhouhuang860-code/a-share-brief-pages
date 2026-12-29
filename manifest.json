@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-29",
+    "session": "close",
+    "file": "2026-12-29-close.html",
+    "headline": "沪指 +0.25% / 创业板 +0.23% · 两市成交 1.16万亿 · 中性偏强（3472涨/1954跌）",
+    "sentiment_label": "中性偏强",
+    "sentiment_score": "60/100",
+    "generated_at": "2026-12-29 16:30:45"
+  },
+  {
+    "date": "2026-12-29",
     "session": "midday",
     "file": "2026-12-29-midday.html",
     "headline": "沪指 +0.24% / 创业板 +1.02% · 半日成交 7613亿 · 偏暖活跃（3438涨/1990跌）",
