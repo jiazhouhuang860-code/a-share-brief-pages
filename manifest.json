@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-30",
+    "session": "close",
+    "file": "2026-12-30-close.html",
+    "headline": "沪指 +0.59% / 创业板 -0.19% · 两市成交 1.25万亿 · 弱势承压（1365涨/4131跌）",
+    "sentiment_label": "弱势承压",
+    "sentiment_score": "30/100",
+    "generated_at": "2026-12-30 16:30:39"
+  },
+  {
+    "date": "2026-12-30",
     "session": "midday",
     "file": "2026-12-30-midday.html",
     "headline": "沪指 -0.13% / 创业板 -1.01% · 半日成交 7655亿 · 冰点避险（803涨/4678跌）",
