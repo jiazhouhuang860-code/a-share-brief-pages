@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-31",
+    "session": "midday",
+    "file": "2026-12-31-midday.html",
+    "headline": "沪指 +0.15% / 创业板 +0.47% · 半日成交 7852亿 · 偏暖活跃（4584涨/872跌）",
+    "sentiment_label": "偏暖活跃",
+    "sentiment_score": "88/100",
+    "generated_at": "2026-12-31 11:35:37"
+  },
+  {
     "date": "2026-12-30",
     "session": "close",
     "file": "2026-12-30-close.html",
